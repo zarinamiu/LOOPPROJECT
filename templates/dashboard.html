@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop — Главная</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">↺</div>
+            <div>
+                <div class="brand-name">Loop</div>
+                <div class="brand-subtitle">Habit Tracker</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link active" href="/dashboard">Главная</a>
+            <a class="nav-link" href="/analytics">Статистика</a>
+            <a class="nav-link" href="/settings">Настройки</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logout-btn" class="btn btn-secondary btn-block">Выйти</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Мои привычки</h1>
+                <p class="muted">Добавляйте, редактируйте и отмечайте выполнение каждый день</p>
+            </div>
+            <button id="open-create-modal-btn" class="btn btn-primary">+ Добавить привычку</button>
+        </header>
+
+        <section class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-label">Всего привычек</div>
+                <div class="stat-value" id="stat-total-habits">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">На сегодня</div>
+                <div class="stat-value" id="stat-due-today">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Выполнено сегодня</div>
+                <div class="stat-value" id="stat-completed-today">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Лучшая серия</div>
+                <div class="stat-value" id="stat-streak">0</div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="panel" id="today-panel">
+                <div class="panel-header">
+                    <h2>Привычки на сегодня</h2>
+                </div>
+                <div id="today-habits-list" class="habit-list"></div>
+            </div>
+
+            <div class="panel" id="ai-panel">
+                <div class="panel-header">
+                    <h2>AI-рекомендации</h2>
+                    <button id="refresh-ai-btn" class="btn btn-secondary btn-small">Обновить</button>
+                </div>
+                <div id="ai-list" class="ai-list"></div>
+            </div>
+        </section>
+
+        <section class="panel all-habits-panel">
+            <div class="panel-header">
+                <h2>Все привычки</h2>
+            </div>
+            <div id="all-habits-list" class="habit-list"></div>
+        </section>
+    </main>
+</div>
+
+<div id="habit-modal" class="modal hidden">
+    <div class="modal-backdrop" id="habit-modal-close-bg"></div>
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modal-title">Новая привычка</h3>
+            <button id="habit-modal-close-btn" class="modal-close-btn">×</button>
+        </div>
+
+        <form id="habit-form">
+            <input type="hidden" id="habit-id">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="habit-name">Название</label>
+                    <input type="text" id="habit-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-type">Тип</label>
+                    <select id="habit-type">
+                        <option value="good">Полезная</option>
+                        <option value="bad">Избавление от вредной</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="habit-description">Описание</label>
+                    <textarea id="habit-description" rows="3" placeholder="Необязательно"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-frequency">Частота</label>
+                    <select id="habit-frequency">
+                        <option value="daily">Ежедневно</option>
+                        <option value="weekly">Еженедельно (N раз в неделю)</option>
+                        <option value="monthly">Ежемесячно</option>
+                        <option value="custom_weekdays">По дням недели</option>
+                        <option value="once">Один раз в дату</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="group-target-count">
+                    <label for="habit-target-count">Сколько раз в неделю</label>
+                    <input type="number" id="habit-target-count" min="1" max="7" value="1">
+                </div>
+
+                <div class="form-group full-width hidden" id="group-target-days">
+                    <label>Дни недели</label>
+                    <div class="weekdays">
+                        <label><input type="checkbox" value="0"> Пн</label>
+                        <label><input type="checkbox" value="1"> Вт</label>
+                        <label><input type="checkbox" value="2"> Ср</label>
+                        <label><input type="checkbox" value="3"> Чт</label>
+                        <label><input type="checkbox" value="4"> Пт</label>
+                        <label><input type="checkbox" value="5"> Сб</label>
+                        <label><input type="checkbox" value="6"> Вс</label>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="group-target-date">
+                    <label for="habit-target-date">Дата</label>
+                    <input type="date" id="habit-target-date">
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-priority">Приоритет</label>
+                    <select id="habit-priority">
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-color">Цвет</label>
+                    <input type="color" id="habit-color" value="#6366f1">
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-icon">Иконка</label>
+                    <input type="text" id="habit-icon" value="fa-check" placeholder="fa-book, fa-dumbbell, fa-water">
+                </div>
+            </div>
+
+            <div id="habit-form-message" class="alert hidden"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="habit-cancel-btn" class="btn btn-secondary">Отмена</button>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

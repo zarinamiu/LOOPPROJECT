@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop — Статистика</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">↺</div>
+            <div>
+                <div class="brand-name">Loop</div>
+                <div class="brand-subtitle">Habit Tracker</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/dashboard">Главная</a>
+            <a class="nav-link active" href="/analytics">Статистика</a>
+            <a class="nav-link" href="/settings">Настройки</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logout-btn" class="btn btn-secondary btn-block">Выйти</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Статистика</h1>
+                <p class="muted">Общий прогресс, недельная активность и тепловая карта</p>
+            </div>
+        </header>
+
+        <section class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-label">Всего привычек</div>
+                <div class="stat-value" id="analytics-total-habits">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Выполнено сегодня</div>
+                <div class="stat-value" id="analytics-completed-today">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Лучший стрик</div>
+                <div class="stat-value" id="analytics-best-streak">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Всего выполнений</div>
+                <div class="stat-value" id="analytics-total-completions">0</div>
+            </div>
+        </section>
+
+        <section class="analytics-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Активность за неделю</h2>
+                </div>
+                <div id="weekly-chart" class="weekly-chart">
+                    <div class="empty-state">Загрузка...</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Heatmap активности</h2>
+                </div>
+
+                <div class="heatmap-toolbar">
+                    <select id="heatmap-days-select">
+                        <option value="30">Последние 30 дней</option>
+                        <option value="90">Последние 90 дней</option>
+                        <option value="140" selected>Последние 140 дней</option>
+                        <option value="365">Последний год</option>
+                    </select>
+                </div>
+
+                <div id="heatmap-container" class="heatmap-container">
+                    <div class="empty-state">Загрузка...</div>
+                </div>
+
+                <div class="heatmap-legend">
+                    <span class="heat-level heat-0"></span>
+                    <span class="heat-level heat-1"></span>
+                    <span class="heat-level heat-2"></span>
+                    <span class="heat-level heat-3"></span>
+                    <span class="heat-level heat-4"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/analytics.js"></script>
+</body>
+</html>

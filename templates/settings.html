@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop — Настройки</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">↺</div>
+            <div>
+                <div class="brand-name">Loop</div>
+                <div class="brand-subtitle">Habit Tracker</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="/dashboard">Главная</a>
+            <a class="nav-link" href="/analytics">Статистика</a>
+            <a class="nav-link active" href="/settings">Настройки</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logout-btn" class="btn btn-secondary btn-block">Выйти</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Настройки</h1>
+                <p class="muted">Персонализация приложения</p>
+            </div>
+        </header>
+
+        <section class="panel settings-panel">
+            <div class="panel-header">
+                <h2>Привычки по умолчанию</h2>
+            </div>
+
+            <form id="settings-form" class="settings-form">
+                <div class="form-group">
+                    <label for="default_habit_color">Цвет новой привычки по умолчанию</label>
+                    <input type="color" id="default_habit_color" value="#6366f1">
+                </div>
+
+                <div class="form-group">
+                    <label for="default_habit_priority">Приоритет новой привычки по умолчанию</label>
+                    <select id="default_habit_priority">
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="default_habit_type">Тип новой привычки по умолчанию</label>
+                    <select id="default_habit_type">
+                        <option value="good">Полезная</option>
+                        <option value="bad">Избавление от вредной</option>
+                    </select>
+                </div>
+
+                <div id="settings-message" class="alert hidden"></div>
+
+                <div class="modal-actions">
+                    <button type="button" id="reset-settings-btn" class="btn btn-secondary">Сбросить</button>
+                    <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/settings.js"></script>
+</body>
+</html>
